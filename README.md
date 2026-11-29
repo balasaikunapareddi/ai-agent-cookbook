@@ -69,6 +69,7 @@ Healthcare:
 - [agent-appointment-scheduler](https://github.com/balasaikunapareddi/agent-appointment-scheduler) — Production scheduling agent: live CMS NPI Registry search, FastAPI system of record, policy-as-code guardrails, deterministic crisis screen.
 - [agent-eligibility-claims](https://github.com/balasaikunapareddi/agent-eligibility-claims) — Healthcare eligibility and claims agent: four deterministic MCP tools, idempotent submissions, cost estimates from pure Python.
 - [agent-clinical-inference](https://github.com/balasaikunapareddi/agent-clinical-inference) — Seven-agent clinical data pipeline (arXiv:2507.18115): deterministic state machine, local PII anonymizer, interpretable predictions on synthetic data. Research demo, not for clinical use.
+- [agent-pubmed-research](https://github.com/balasaikunapareddi/agent-pubmed-research) — Healthcare research agent (LangGraph + LiteLLM): answers research questions from PubMed abstracts under a code-enforced budget of 3 searches per question, then verifies its own summary two ways — a deterministic provenance check that flags any cited PMID whose abstract was never retrieved in the run, and a claim-level grounding check that labels each claim in the summary supported, weak, or unsupported against the abstract it cites.
 
 Production patterns:
 
