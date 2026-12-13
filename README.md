@@ -1,14 +1,30 @@
-# AI Agent Cookbook
+# Reliable AI Agents Cookbook
 
-**Small, runnable AI agent recipes. Clone it, run one in one command,
-steal the pattern — 100% free and open-source, Apache-2.0.**
+**What breaks. Why it breaks. How to fix it.**
 
-Every recipe runs with local mock data and no paid API key. When a
-recipe can use a real model, it uses the Gemini free tier
-(`gemini/gemini-3.5-flash-lite`) — a key is optional, never required
-for the basics.
+Not another collection of AI demos. This cookbook reproduces real
+production edge cases in AI agents — a double-booked patient, money moved
+from a frozen account, a forecast that misses the festival — measures how
+often they happen, then builds the deterministic fix and measures again.
 
-> 📬 New recipes drop weekly.
+Positive scenario, negative scenario, fix, numbers. Every recipe runs in
+one command with local mock data and no paid API key. When a recipe can use
+a real model, it uses the Gemini free tier
+(`gemini/gemini-3.5-flash-lite`) — a key is optional, never required for
+the basics.
+
+## Latest production edge cases
+
+| Edge case | What breaks | Solution & evidence |
+| :--- | :--- | :--- |
+| The scanner finds it. Nobody can prove the fix was safe. | AI fixers patch eagerly and leave no audit trail; unsafe fixes ship silently. | [vulnerability-remediation-harness](https://github.com/balasaikunapareddi/vulnerability-remediation-harness) — complete open-source harness anyone can run: Python + JavaScript/TypeScript + Java, 27 rules, fixes only provably safe findings, abstains with a reason on the rest; guided fixes go to one model and are graded by a different model (GPT/Claude/Gemini), deterministic gate decides, evidence receipt for every decision. **94/94** tests, **56/56** benchmark. |
+| The transcript looks perfect. The call doesn't. | Text-only evaluation misses problems in the actual conversation. | [voice-agent-eval-lab](https://github.com/balasaikunapareddi/voice-agent-eval-lab) — transcript grading caught **0/5** defects in every category; hearing the call caught the timing failures. |
+| An agent inherits someone else's permissions. | An unsafe instruction becomes an authorized action. | [agent-identity-lab](https://github.com/balasaikunapareddi/agent-identity-lab) — borrowed human token: **36/36** attacks succeeded; agent identity with scoped grants: **0/36**, all legitimate tasks done. |
+| An agent keeps spending while it works. | Budget checks come too late — checking is not reserving. | [agent-budget-controller](https://github.com/balasaikunapareddi/agent-budget-controller) — three workers on a shared $5 spent **$6.00**; reservation held at **$4.90**, zero overspend in 225 runs. |
+| The forecast knows the past but misses what's coming. | History alone misses external events. | [context-aware-forecasting](https://github.com/balasaikunapareddi/context-aware-forecasting) — realistic context notes cut error; wrong notes made it worse. Context is data, and bad context is poison. |
+| A claim is denied by a math error nobody checked. | A $25 copay defect flows straight into a denial. | [agent-eligibility-claims](https://github.com/balasaikunapareddi/agent-eligibility-claims) — deterministic tools, idempotent submissions, every figure traceable. |
+| An agent calls a tool it shouldn't. | Model instructions alone cannot enforce access boundaries. | [agent-tool-firewall](https://github.com/balasaikunapareddi/agent-tool-firewall) — least-privilege scopes, approval gates, full audit trail. Featured in QA Weekly. |
+
 
 ## 🌐 Run it in your browser (local UI)
 
@@ -130,7 +146,7 @@ For the applied, lab-based counterpart, see [agentic-ai-training](https://github
 ### Coming soon
 
 `always-on/` · `mcp/` · `rag/` · `voice/` · `agent-skills/` — folders
-are open, recipes land weekly.
+are open, new edge cases land as they are measured.
 
 ## How a recipe is built
 
